@@ -1,16 +1,29 @@
+# fly.toml app configuration file generated for moneyflow-x3qbbq on 2026-12-26T08:57:13Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'moneyflow-x3qbbq'
+primary_region = 'iad'
+
 [build]
-  dockerfile = "Dockerfile"
+  dockerfile = 'Dockerfile'
 
 [env]
-  PORT = "8000"
+  PORT = '8000'
 
 [http_service]
   internal_port = 8000
   force_https = true
 
   [[http_service.checks]]
-    method = "GET"
-    path = "/alive"
-    interval = "30s"
-    timeout = "5s"
-    grace_period = "10s"
+    interval = '30s'
+    timeout = '5s'
+    grace_period = '10s'
+    method = 'GET'
+    path = '/alive'
+
+[[vm]]
+  memory = '1gb'
+  cpu_kind = 'shared'
+  cpus = 1
