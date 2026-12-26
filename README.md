@@ -117,6 +117,18 @@ npm run dev
 
 Frontend runs at `http://localhost:5173`, backend at `http://localhost:5000`.
 
+### Deploy the API to Fly.io
+
+Run the deployment from the repository root. The root Dockerfile builds the Express API from `backend/`, and `fly.toml` routes traffic to port 8000 and checks `/alive`.
+
+For an existing Fly app, replace `YOUR_FLY_APP` with its name:
+
+```bash
+fly deploy --app YOUR_FLY_APP
+```
+
+For a new Fly app, run `fly launch --no-deploy` first to select the app name and region. Before deploying, configure `JWT_SECRET`, `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME` as Fly secrets. For a new PostgreSQL database, initialize it with `backend/schema.sql`.
+
 ---
 
 ##  API Endpoints
